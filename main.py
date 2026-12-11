@@ -104,6 +104,11 @@ def main():
     if not (1 <= len(line) <= 200):
         print(f"refusing: line is {len(line)} chars", file=sys.stderr)
         return 1
+    # Gate: exactly one sentence, so a future bench change can never
+    # slip a two-sentence line past the judge's first criterion.
+    if not is_one_sentence(line):
+        print("refusing: line is not exactly one sentence", file=sys.stderr)
+        return 1
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "entry.txt")
